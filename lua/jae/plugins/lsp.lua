@@ -9,13 +9,18 @@ return { -- 1. Start of the plugin list
       -- All your setup code goes here
       require("mason").setup()
       require("mason-lspconfig").setup({
-        ensure_installed = { "gopls", "ts_ls", "lua_ls", "pyright" },
+        ensure_installed = { "gopls", "ts_ls", "lua_ls", "pyright", "bashls", "dockerls", "groovyls", "yamlls" },
       })
       
       vim.lsp.enable("gopls")
       vim.lsp.enable("ts_ls")
       vim.lsp.enable("lua_ls")
       vim.lsp.enable("pyright")
+      vim.lsp.enable("bashls")
+      vim.lsp.enable("dockerls")
+      vim.lsp.enable("groovyls")
+      vim.lsp.enable("yamlls")
+
 
       vim.api.nvim_create_autocmd('LspAttach', {
         callback = function(args)
